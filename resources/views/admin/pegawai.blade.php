@@ -349,7 +349,7 @@
                         <input type="email" name="email" id="editEmail" required class="input">
                     </div>
                     <div>
-                        <label class="label">Password Baru (kosongkan jika tidak diubah)</label>
+                        <label class="label">Password Baru (opsional)</label>
                         <div class="relative">
                             {{-- Ini bukan formulir login. Tanpa autocomplete="new-password",
                                  peramban mengisi otomatis kata sandi situs yang tersimpan, lalu
@@ -359,7 +359,11 @@
                                 <i data-lucide="eye" class="w-4 h-4"></i>
                             </button>
                         </div>
-                        <p class="hint">Kosongkan jika tidak diubah. Jika diisi: minimal 8 karakter, wajib ada angka dan simbol.</p>
+                        <p class="hint">
+                            Kosongkan bila tidak ingin mengubah password — data lain tetap tersimpan dan
+                            password lama tetap berlaku. Password saat ini tidak dapat ditampilkan karena
+                            disimpan sebagai hash satu arah. Jika diisi: minimal 8 karakter, wajib ada angka dan simbol.
+                        </p>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
