@@ -241,7 +241,9 @@
                     <div>
                         <label class="label">Password *</label>
                         <div class="relative">
-                            <input type="password" name="password" id="tambahPassword" required minlength="8"  pattern="(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" class="input pr-10">
+                            {{-- autocomplete="new-password" mencegah pengelola kata sandi
+                                 peramban mengisi otomatis kata sandi akun yang tersimpan. --}}
+                            <input type="password" name="password" id="tambahPassword" required minlength="8"  pattern="(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" autocomplete="new-password" class="input pr-10">
                             <button type="button" onclick="togglePassword('tambahPassword', this)" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Tampilkan/sembunyikan password">
                                 <i data-lucide="eye" class="w-4 h-4"></i>
                             </button>
@@ -349,7 +351,10 @@
                     <div>
                         <label class="label">Password Baru (kosongkan jika tidak diubah)</label>
                         <div class="relative">
-                            <input type="password" name="password" id="editPassword" minlength="8"  pattern="(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" class="input pr-10" placeholder="&#8226;&#8226;&#8226;&#8226;">
+                            {{-- Ini bukan formulir login. Tanpa autocomplete="new-password",
+                                 peramban mengisi otomatis kata sandi situs yang tersimpan, lalu
+                                 nilai itu ikut terkirim dan menimpa kata sandi akun. --}}
+                            <input type="password" name="password" id="editPassword" minlength="8"  pattern="(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" autocomplete="new-password" class="input pr-10" placeholder="&#8226;&#8226;&#8226;&#8226;">
                             <button type="button" onclick="togglePassword('editPassword', this)" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Tampilkan/sembunyikan password">
                                 <i data-lucide="eye" class="w-4 h-4"></i>
                             </button>
@@ -488,9 +493,14 @@
     }, true);
 
     function openTambahModal() {
+        // Kolom kata sandi selalu dimulai kosong. Peramban kadang sudah
+        // mengisinya otomatis dengan kata sandi situs yang tersimpan, dan
+        // nilai itu bisa ikut terkirim tanpa disadari admin.
+        document.getElementById('tambahPassword').value = '';
         document.getElementById('tambahModal').classList.remove('hidden');
     }
     function closeTambahModal() {
+        document.getElementById('tambahPassword').value = '';
         document.getElementById('tambahModal').classList.add('hidden');
     }
     function openEditModal(user) {
@@ -504,6 +514,10 @@
         document.getElementById('editIsActive').checked = !!user.is_active;
         document.getElementById('editDihitungPegawai').checked = !!user.dihitung_pegawai;
 
+        // Kosongkan "Password Baru" supaya isian otomatis peramban (kata
+        // sandi lama yang tersimpan) tidak tampil dan tidak tersimpan ulang.
+        document.getElementById('editPassword').value = '';
+
         // Centang bidang yang memang sudah ditugaskan. Nilai dari server
         // berupa array id, jadi dibandingkan sebagai angka.
         const bidangIds = (user.bidang_ids || []).map(Number);
@@ -514,6 +528,7 @@
         document.getElementById('editModal').classList.remove('hidden');
     }
     function closeEditModal() {
+        document.getElementById('editPassword').value = '';
         document.getElementById('editModal').classList.add('hidden');
     }
     function togglePassword(inputId, btn) {
