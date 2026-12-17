@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BidangController;
 use App\Http\Controllers\CrmcController;
 use App\Http\Controllers\DokumenDasarHukumController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PemulihanDokumenController;
@@ -26,6 +27,12 @@ Route::get('/dashboard', [BidangController::class, 'dashboard'])->name('crmc.das
 
 // Kumpulan seluruh dokumen SOP (Komponen 3) dari semua sub-bidang
 Route::get('/sop', [SopController::class, 'index'])->name('sop.index');
+
+// Panduan singkat penggunaan aplikasi. Hanya untuk pengguna yang sudah
+// masuk, karena isinya membahas menu dan hak akses internal.
+Route::get('/faq', [FaqController::class, 'index'])
+    ->middleware('auth')
+    ->name('faq.index');
 
 // Autentikasi Pengguna (Login & Logout)
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');

@@ -42,6 +42,11 @@ Badan Pengembangan Sumber Daya Manusia — Kementerian Pekerjaan Umum
                     </li>
                     @auth
                         <li>
+                            <a href="{{ route('faq.index') }}" class="text-blue-200/80 hover:text-white transition">
+                                Bantuan &amp; FAQ
+                            </a>
+                        </li>
+                        <li>
                             <a href="{{ route('admin.pegawai.index') }}" class="text-blue-200/80 hover:text-white transition">
                                 Kelola Pegawai
                             </a>
@@ -74,7 +79,7 @@ Badan Pengembangan Sumber Daya Manusia — Kementerian Pekerjaan Umum
                     </li> -->
                     <li class="flex items-start gap-2">
                         <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5"></i>
-                        <a href="mailto:pusat2_bpsdm@pu.go.id" class="text-blue-200/80 hover:text-white transition break-all">pusat2_bpsdm@pu.go.id</a>
+                        <a href="mailto:pusbangkomsdaptu@gmail.com" class="text-blue-200/80 hover:text-white transition break-all">pusbangkomsdaptu@gmail.com</a>
                     </li>
                 </ul>
             </div>

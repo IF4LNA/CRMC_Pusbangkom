@@ -83,9 +83,9 @@
                         </div>
                         <div class="min-w-0">
                             <p class="font-semibold text-slate-700">Email</p>
-                            <a href="mailto:pusbangkom@pu.go.id"
+                            <a href="mailto:pusbangkomsdaptu@gmail.com"
                                class="text-blue-700 hover:text-blue-900 hover:underline break-all">
-                                pusat2_bpsdm@pu.go.id
+                                pusbangkomsdaptu@gmail.com
                             </a>
                         </div>
                     </li>

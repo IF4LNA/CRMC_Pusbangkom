@@ -571,20 +571,44 @@
                     </div>
 
                     @auth
-                        <!-- User Profile Pill & Logout -->
-                        <div class="flex items-center gap-2 pl-0.5 pr-0.5 py-0.5 border border-blue-800 rounded-lg">
-                            <img src="{{ Auth::user()->foto_url }}" alt="{{ Auth::user()->name }}" class="w-7 h-7 rounded-md object-cover shrink-0">
-                            <div class="text-left hidden sm:block">
-                                <span class="text-xs font-medium text-white block leading-tight truncate max-w-[130px]">{{ Auth::user()->name }}</span>
-                                <span class="text-[10px] text-blue-300/80 block leading-none">{{ Auth::user()->isAdmin() ? 'Super Admin' : 'Pegawai' }}</span>
-                            </div>
+                        <!-- Profil + menu dropdown (FAQ & Keluar) -->
+                        <div class="relative" id="profilDropdown">
+                            <button type="button" id="profilDropdownBtn"
+                                    onclick="toggleProfilDropdown(event)"
+                                    class="flex items-center gap-2 pl-0.5 pr-2 py-0.5 border border-blue-800 rounded-lg hover:bg-blue-900/60 transition"
+                                    aria-haspopup="true" aria-expanded="false" title="Menu profil">
+                                <img src="{{ Auth::user()->foto_url }}" alt="{{ Auth::user()->name }}" class="w-7 h-7 rounded-md object-cover shrink-0">
+                                <div class="text-left hidden sm:block">
+                                    <span class="text-xs font-medium text-white block leading-tight truncate max-w-[130px]">{{ Auth::user()->name }}</span>
+                                    <span class="text-[10px] text-blue-300/80 block leading-none">{{ Auth::user()->isAdmin() ? 'Super Admin' : 'Pegawai' }}</span>
+                                </div>
+                                <i data-lucide="chevron-down" id="profilDropdownChevron" class="w-3.5 h-3.5 text-blue-300/80 shrink-0 transition-transform"></i>
+                            </button>
 
-                            <form action="{{ route('logout') }}" method="POST" class="inline">
-                                @csrf
-                                <button type="submit" title="Keluar / Logout" class="icon-btn !bg-transparent !border-0 hover:!bg-blue-800 hover:!text-white">
-                                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                                </button>
-                            </form>
+                            <div id="profilDropdownMenu"
+                                 class="hidden absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-50">
+                                <div class="px-3 py-2.5 border-b border-slate-100 bg-slate-50/70">
+                                    <p class="text-xs font-semibold text-slate-800 truncate">{{ Auth::user()->name }}</p>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">{{ Auth::user()->isAdmin() ? 'Super Admin' : 'Pegawai' }}</p>
+                                </div>
+                                <div class="py-1">
+                                    <a href="{{ route('faq.index') }}"
+                                       class="flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium transition {{ request()->routeIs('faq.index') ? 'bg-blue-900 text-yellow-400' : 'text-slate-700 hover:bg-blue-900 hover:text-yellow-400' }}">
+                                        <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+                                        <span>FAQ</span>
+                                    </a>
+                                </div>
+                                <div class="border-t border-slate-100 py-1">
+                                    <form action="{{ route('logout') }}" method="POST">
+                                        @csrf
+                                        <button type="submit"
+                                                class="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium text-slate-700 hover:bg-blue-900 hover:text-yellow-400 text-left transition cursor-pointer">
+                                            <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                                            <span>Keluar</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
                     @else
                         <!-- Tombol Masuk / Login -->
@@ -761,6 +785,41 @@
             const resultsContainer = document.getElementById('searchResultsContainer');
             if (resultsContainer) resultsContainer.classList.add('hidden');
         }
+
+        // Dropdown profil (FAQ + Keluar)
+        function setProfilDropdown(buka) {
+            const menu = document.getElementById('profilDropdownMenu');
+            const btn = document.getElementById('profilDropdownBtn');
+            const chevron = document.getElementById('profilDropdownChevron');
+            if (!menu || !btn) return;
+            menu.classList.toggle('hidden', !buka);
+            btn.setAttribute('aria-expanded', buka ? 'true' : 'false');
+            btn.classList.toggle('bg-blue-900/60', buka);
+            if (chevron) chevron.classList.toggle('rotate-180', buka);
+        }
+
+        function toggleProfilDropdown(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('profilDropdownMenu');
+            if (!menu) return;
+            setProfilDropdown(menu.classList.contains('hidden'));
+        }
+
+        document.addEventListener('click', function (e) {
+            const wrap = document.getElementById('profilDropdown');
+            const menu = document.getElementById('profilDropdownMenu');
+            if (!wrap || !menu || menu.classList.contains('hidden')) return;
+            if (!wrap.contains(e.target)) setProfilDropdown(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            const menu = document.getElementById('profilDropdownMenu');
+            const btn = document.getElementById('profilDropdownBtn');
+            if (!menu || menu.classList.contains('hidden')) return;
+            setProfilDropdown(false);
+            if (btn) btn.focus();
+        });
 
         // ======================================================
         // TOAST NOTIFICATION (POPUP STATUS)
